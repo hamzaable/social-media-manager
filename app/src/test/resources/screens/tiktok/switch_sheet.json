@@ -1,0 +1,459 @@
+{
+  "label": "auto",
+  "time": "20261207-023326",
+  "activePackage": "com.zhiliaoapp.musically",
+  "tiktokVersion": "48.0.4",
+  "windows": [
+    {
+      "type": 3,
+      "active": false,
+      "root": {
+        "cls": "android.widget.FrameLayout",
+        "bounds": "0,0,1200,36",
+        "children": [
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/status_bar_launch_animation_container",
+            "bounds": "0,0,1200,36"
+          },
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/container",
+            "bounds": "0,0,1200,36"
+          },
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/status_bar_container",
+            "bounds": "0,0,1200,36",
+            "children": [
+              {
+                "cls": "android.widget.FrameLayout",
+                "id": "com.android.systemui:id\/status_bar",
+                "bounds": "0,0,1200,36",
+                "children": [
+                  {
+                    "cls": "android.widget.LinearLayout",
+                    "id": "com.android.systemui:id\/status_bar_contents",
+                    "bounds": "0,0,1170,36",
+                    "children": [
+                      {
+                        "cls": "android.widget.FrameLayout",
+                        "id": "com.android.systemui:id\/status_bar_start_side_container",
+                        "bounds": "6,0,588,36",
+                        "children": [
+                          {
+                            "cls": "android.widget.FrameLayout",
+                            "id": "com.android.systemui:id\/status_bar_start_side_content",
+                            "bounds": "6,0,214,36",
+                            "children": [
+                              {
+                                "cls": "android.widget.LinearLayout",
+                                "id": "com.android.systemui:id\/status_bar_start_side_except_heads_up",
+                                "bounds": "6,0,214,36",
+                                "children": [
+                                  {
+                                    "cls": "android.widget.TextView",
+                                    "text": "02:33",
+                                    "desc": "02:33",
+                                    "id": "com.android.systemui:id\/clock",
+                                    "bounds": "6,1,66,34"
+                                  },
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "id": "com.android.systemui:id\/notification_icon_area",
+                                    "bounds": "66,0,214,36",
+                                    "children": [
+                                      {
+                                        "cls": "android.view.ViewGroup",
+                                        "id": "com.android.systemui:id\/notificationIcons",
+                                        "bounds": "66,0,214,36",
+                                        "children": [
+                                          {
+                                            "cls": "android.widget.ImageView",
+                                            "desc": "Gmail notification: ",
+                                            "bounds": "66,0,103,36"
+                                          },
+                                          {
+                                            "cls": "android.widget.ImageView",
+                                            "desc": "Chess notification: ",
+                                            "bounds": "103,0,140,36"
+                                          },
+                                          {
+                                            "cls": "android.widget.ImageView",
+                                            "desc": "TikTok notification: ",
+                                            "bounds": "140,0,177,36"
+                                          },
+                                          {
+                                            "cls": "android.widget.ImageView",
+                                            "desc": "Android System notification: ",
+                                            "bounds": "177,0,214,36"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "cls": "android.widget.FrameLayout",
+                        "id": "com.android.systemui:id\/status_bar_end_side_container",
+                        "bounds": "588,0,1170,36",
+                        "children": [
+                          {
+                            "cls": "android.widget.LinearLayout",
+                            "id": "com.android.systemui:id\/status_bar_end_side_content",
+                            "bounds": "909,0,1170,36",
+                            "children": [
+                              {
+                                "cls": "android.widget.LinearLayout",
+                                "id": "com.android.systemui:id\/system_icons",
+                                "bounds": "909,1,1170,34",
+                                "children": [
+                                  {
+                                    "cls": "android.widget.LinearLayout",
+                                    "id": "com.android.systemui:id\/statusIcons",
+                                    "bounds": "914,1,1101,34",
+                                    "children": [
+                                      {
+                                        "cls": "android.widget.ImageView",
+                                        "desc": "Bluetooth on.",
+                                        "bounds": "914,1,950,34"
+                                      },
+                                      {
+                                        "cls": "android.widget.FrameLayout",
+                                        "bounds": "914,17,914,17"
+                                      },
+                                      {
+                                        "cls": "android.widget.ImageView",
+                                        "desc": "Ringer silent.",
+                                        "bounds": "950,1,986,34"
+                                      },
+                                      {
+                                        "cls": "android.widget.ImageView",
+                                        "desc": "Do Not Disturb is on",
+                                        "bounds": "986,1,1019,34"
+                                      },
+                                      {
+                                        "cls": "android.widget.FrameLayout",
+                                        "id": "com.android.systemui:id\/wifi_combo",
+                                        "bounds": "1019,1,1056,34",
+                                        "children": [
+                                          {
+                                            "cls": "android.widget.LinearLayout",
+                                            "id": "com.android.systemui:id\/wifi_group",
+                                            "bounds": "1023,1,1056,34",
+                                            "children": [
+                                              {
+                                                "cls": "android.widget.FrameLayout",
+                                                "id": "com.android.systemui:id\/inout_container",
+                                                "bounds": "1023,4,1033,30",
+                                                "children": [
+                                                  {
+                                                    "cls": "android.widget.ImageView",
+                                                    "id": "com.android.systemui:id\/wifi_in",
+                                                    "bounds": "1023,4,1033,27"
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.ImageView",
+                                                    "id": "com.android.systemui:id\/wifi_out",
+                                                    "bounds": "1023,4,1033,27"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "cls": "android.widget.FrameLayout",
+                                                "id": "com.android.systemui:id\/wifi_combo",
+                                                "bounds": "1033,6,1056,29",
+                                                "children": [
+                                                  {
+                                                    "cls": "android.widget.ImageView",
+                                                    "desc": "Wifi three bars.",
+                                                    "id": "com.android.systemui:id\/wifi_signal",
+                                                    "bounds": "1033,6,1056,29"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "cls": "android.widget.ImageView",
+                                        "desc": "Sim State",
+                                        "bounds": "1056,1,1092,34"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "cls": "android.widget.LinearLayout",
+                                    "desc": "Battery 72 percent.",
+                                    "id": "com.android.systemui:id\/battery",
+                                    "bounds": "1101,5,1164,29",
+                                    "children": [
+                                      {
+                                        "cls": "android.widget.ImageView",
+                                        "bounds": "1101,6,1113,26"
+                                      },
+                                      {
+                                        "cls": "android.widget.TextView",
+                                        "text": "72%",
+                                        "id": "com.android.systemui:id\/battery_percentage_view",
+                                        "bounds": "1113,5,1158,29"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": 1,
+      "active": true,
+      "root": {
+        "cls": "android.widget.FrameLayout",
+        "bounds": "0,0,1200,1920",
+        "children": [
+          {
+            "cls": "android.widget.LinearLayout",
+            "bounds": "0,0,1200,1920",
+            "children": [
+              {
+                "cls": "android.widget.FrameLayout",
+                "bounds": "0,0,1200,1920",
+                "children": [
+                  {
+                    "cls": "android.widget.FrameLayout",
+                    "id": "com.zhiliaoapp.musically:id\/a9a",
+                    "bounds": "0,0,1200,1920",
+                    "children": [
+                      {
+                        "cls": "android.widget.FrameLayout",
+                        "id": "android:id\/content",
+                        "bounds": "0,0,1200,1920",
+                        "children": [
+                          {
+                            "cls": "android.widget.FrameLayout",
+                            "id": "com.zhiliaoapp.musically:id\/ajx",
+                            "bounds": "0,0,1200,1920",
+                            "clickable": true,
+                            "children": [
+                              {
+                                "cls": "android.widget.FrameLayout",
+                                "id": "com.zhiliaoapp.musically:id\/u0b",
+                                "bounds": "102,1482,1098,1908",
+                                "clickable": true,
+                                "children": [
+                                  {
+                                    "cls": "android.widget.RelativeLayout",
+                                    "bounds": "102,1482,1098,1908",
+                                    "children": [
+                                      {
+                                        "cls": "android.widget.FrameLayout",
+                                        "id": "com.zhiliaoapp.musically:id\/wl9",
+                                        "bounds": "102,1482,1098,1560",
+                                        "children": [
+                                          {
+                                            "cls": "android.widget.FrameLayout",
+                                            "bounds": "102,1482,1098,1560",
+                                            "children": [
+                                              {
+                                                "cls": "android.view.ViewGroup",
+                                                "id": "com.zhiliaoapp.musically:id\/pyg",
+                                                "bounds": "102,1482,1098,1560",
+                                                "children": [
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "id": "com.zhiliaoapp.musically:id\/pyl",
+                                                    "bounds": "114,1482,114,1560"
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "id": "com.zhiliaoapp.musically:id\/py2",
+                                                    "bounds": "503,1482,697,1560",
+                                                    "clickable": true,
+                                                    "children": [
+                                                      {
+                                                        "cls": "android.view.View",
+                                                        "bounds": "600,1482,600,1505"
+                                                      },
+                                                      {
+                                                        "cls": "android.widget.TextView",
+                                                        "text": "Switch account",
+                                                        "desc": "Switch account",
+                                                        "id": "com.zhiliaoapp.musically:id\/py0",
+                                                        "bounds": "503,1505,697,1538"
+                                                      },
+                                                      {
+                                                        "cls": "android.view.View",
+                                                        "bounds": "600,1538,600,1560"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "id": "com.zhiliaoapp.musically:id\/pyb",
+                                                    "bounds": "1026,1482,1086,1560",
+                                                    "children": [
+                                                      {
+                                                        "cls": "android.widget.Button",
+                                                        "desc": "Close",
+                                                        "bounds": "1026,1488,1086,1554",
+                                                        "clickable": true
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "cls": "android.widget.FrameLayout",
+                                        "id": "com.zhiliaoapp.musically:id\/wku",
+                                        "bounds": "102,1560,1098,1908",
+                                        "children": [
+                                          {
+                                            "cls": "androidx.recyclerview.widget.RecyclerView",
+                                            "bounds": "102,1560,1098,1908",
+                                            "children": [
+                                              {
+                                                "cls": "android.widget.Button",
+                                                "desc": "demo_first12",
+                                                "id": "com.zhiliaoapp.musically:id\/ltp",
+                                                "bounds": "102,1572,1098,1680",
+                                                "clickable": true,
+                                                "selected": true,
+                                                "children": [
+                                                  {
+                                                    "cls": "android.widget.ImageView",
+                                                    "id": "com.zhiliaoapp.musically:id\/bty",
+                                                    "bounds": "126,1584,210,1668",
+                                                    "selected": true
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "bounds": "228,1611,1008,1641",
+                                                    "selected": true,
+                                                    "children": [
+                                                      {
+                                                        "cls": "android.widget.TextView",
+                                                        "text": "demo_first12",
+                                                        "id": "com.zhiliaoapp.musically:id\/nfj",
+                                                        "bounds": "228,1611,362,1641",
+                                                        "selected": true
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.ImageView",
+                                                    "desc": "Checkmark",
+                                                    "id": "com.zhiliaoapp.musically:id\/fw1",
+                                                    "bounds": "1038,1608,1074,1644",
+                                                    "selected": true
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "bounds": "1098,1572,1098,1680",
+                                                    "selected": true
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "cls": "android.widget.Button",
+                                                "desc": "demo_second66",
+                                                "id": "com.zhiliaoapp.musically:id\/ltp",
+                                                "bounds": "102,1680,1098,1788",
+                                                "clickable": true,
+                                                "children": [
+                                                  {
+                                                    "cls": "android.widget.ImageView",
+                                                    "id": "com.zhiliaoapp.musically:id\/bty",
+                                                    "bounds": "126,1692,210,1776"
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "bounds": "228,1719,1008,1749",
+                                                    "children": [
+                                                      {
+                                                        "cls": "android.widget.TextView",
+                                                        "text": "demo_second66",
+                                                        "id": "com.zhiliaoapp.musically:id\/nfj",
+                                                        "bounds": "228,1719,377,1749"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "bounds": "1098,1680,1098,1788"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "cls": "android.widget.Button",
+                                                "desc": "Add account",
+                                                "id": "com.zhiliaoapp.musically:id\/ltp",
+                                                "bounds": "102,1788,1098,1896",
+                                                "clickable": true,
+                                                "children": [
+                                                  {
+                                                    "cls": "android.widget.ImageView",
+                                                    "id": "com.zhiliaoapp.musically:id\/bty",
+                                                    "bounds": "126,1800,210,1884"
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "bounds": "228,1827,1008,1857",
+                                                    "children": [
+                                                      {
+                                                        "cls": "android.widget.TextView",
+                                                        "text": "Add account",
+                                                        "id": "com.zhiliaoapp.musically:id\/nfj",
+                                                        "bounds": "228,1827,373,1857"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.LinearLayout",
+                                                    "bounds": "1098,1788,1098,1896"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

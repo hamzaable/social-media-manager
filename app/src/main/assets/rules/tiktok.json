@@ -1,0 +1,391 @@
+{
+  "platform": "TIKTOK",
+  "rulesVersion": 2,
+  "packageNames": [
+    "com.zhiliaoapp.musically",
+    "com.ss.android.ugc.trill"
+  ],
+  "supportedAppVersions": [
+    "48.0.4"
+  ],
+  "captionMaxLength": 2200,
+  "neverTap": [
+    {
+      "text": "Your Story"
+    },
+    {
+      "viewId": "tv_quick_publish"
+    }
+  ],
+  "screens": [
+    {
+      "id": "tiktok.profile",
+      "flow": "handle",
+      "match": {
+        "all": [
+          {
+            "textStartsWith": "@",
+            "className": "android.widget.Button"
+          },
+          {
+            "desc": "Profile"
+          }
+        ],
+        "none": [
+          {
+            "text": "Switch account"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "DONE"
+        }
+      ],
+      "handle": {
+        "textStartsWith": "@",
+        "className": "android.widget.Button"
+      }
+    },
+    {
+      "id": "tiktok.main_tabs",
+      "flow": "handle",
+      "match": {
+        "all": [
+          {
+            "desc": "Home"
+          },
+          {
+            "desc": "Profile"
+          }
+        ],
+        "none": [
+          {
+            "textStartsWith": "@",
+            "className": "android.widget.Button"
+          },
+          {
+            "text": "Switch account"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "TAP",
+          "target": {
+            "desc": "Profile"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok.switch.profile",
+      "flow": "switch",
+      "match": {
+        "all": [
+          {
+            "textStartsWith": "@",
+            "className": "android.widget.Button"
+          },
+          {
+            "desc": "Profile"
+          },
+          {
+            "text": "Edit"
+          }
+        ],
+        "none": [
+          {
+            "text": "Switch account"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "TAP",
+          "target": {
+            "viewId": "teq",
+            "className": "android.widget.Button"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok.switch.sheet",
+      "flow": "switch",
+      "match": {
+        "all": [
+          {
+            "text": "Switch account"
+          },
+          {
+            "desc": "Add account"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "TAP",
+          "target": {
+            "desc": "{handle}",
+            "className": "android.widget.Button"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok.switch.done",
+      "flow": "switch",
+      "match": {
+        "all": [
+          {
+            "desc": "Home"
+          },
+          {
+            "desc": "Profile"
+          }
+        ],
+        "none": [
+          {
+            "textStartsWith": "@",
+            "className": "android.widget.Button"
+          },
+          {
+            "text": "Switch account"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "DONE"
+        }
+      ]
+    },
+    {
+      "id": "tiktok.popup.review_again",
+      "match": {
+        "all": [
+          {
+            "text": "Review again in 2 weeks?"
+          },
+          {
+            "text": "No thanks"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "TAP",
+          "target": {
+            "text": "No thanks",
+            "className": "android.widget.Button"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok.popup.avatar_intro",
+      "match": {
+        "all": [
+          {
+            "text": "Your avatar, your style"
+          },
+          {
+            "text": "Get started"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "BACK"
+        }
+      ]
+    },
+    {
+      "id": "tiktok.editor",
+      "flow": "post",
+      "match": {
+        "all": [
+          {
+            "text": "Add sound"
+          },
+          {
+            "text": "Next"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "TAP",
+          "target": {
+            "text": "Next"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok.post_details",
+      "flow": "post",
+      "match": {
+        "all": [
+          {
+            "hint": "Add description...",
+            "className": "android.widget.EditText"
+          },
+          {
+            "text": "Post",
+            "className": "android.widget.Button"
+          },
+          {
+            "text": "Drafts"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "SET_CAPTION",
+          "target": {
+            "hint": "Add description...",
+            "className": "android.widget.EditText"
+          }
+        },
+        {
+          "type": "TAP",
+          "target": {
+            "text": "Post",
+            "className": "android.widget.Button"
+          },
+          "commit": true
+        }
+      ]
+    },
+    {
+      "id": "tiktok.uploading",
+      "flow": "post",
+      "match": {
+        "all": [
+          {
+            "viewId": "tvProgress",
+            "textContains": "%"
+          }
+        ],
+        "none": [
+          {
+            "textStartsWith": "Video posted!"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "WAIT",
+          "waitMs": 1000
+        }
+      ]
+    },
+    {
+      "id": "tiktok.posted",
+      "flow": "post",
+      "match": {
+        "all": [
+          {
+            "textStartsWith": "Video posted!"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "DONE"
+        }
+      ],
+      "displayName": {
+        "viewId": "pxc",
+        "className": "android.widget.Button"
+      }
+    },
+    {
+      "id": "tiktok.stop.login",
+      "match": {
+        "all": [
+          {
+            "textContains": "Log in to TikTok"
+          }
+        ]
+      },
+      "stop": {
+        "reason": "logged out"
+      }
+    },
+    {
+      "id": "tiktok.stop.captcha_puzzle",
+      "match": {
+        "all": [
+          {
+            "textContains": "puzzle piece"
+          }
+        ]
+      },
+      "stop": {
+        "reason": "CAPTCHA"
+      }
+    },
+    {
+      "id": "tiktok.stop.captcha_verify",
+      "match": {
+        "all": [
+          {
+            "textContains": "Verify to continue"
+          }
+        ]
+      },
+      "stop": {
+        "reason": "CAPTCHA"
+      }
+    },
+    {
+      "id": "tiktok.stop.update_required",
+      "match": {
+        "all": [
+          {
+            "textContains": "update to the latest version"
+          }
+        ]
+      },
+      "stop": {
+        "reason": "TikTok update required"
+      }
+    },
+    {
+      "id": "tiktok.stop.banned",
+      "match": {
+        "all": [
+          {
+            "textContains": "account was banned"
+          }
+        ]
+      },
+      "stop": {
+        "reason": "account banned"
+      }
+    },
+    {
+      "id": "tiktok.dryrun.discard",
+      "flow": "dryrun",
+      "dryRunExit": true,
+      "match": {
+        "all": [
+          {
+            "textContains": "Discard"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "TAP",
+          "target": {
+            "textContains": "Discard"
+          }
+        }
+      ]
+    }
+  ]
+}

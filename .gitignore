@@ -1,0 +1,12 @@
+build/
+.gradle/
+.idea/
+.kotlin/
+local.properties
+*.apk
+spike-tiktok/
+backups/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">TikTok Manager</string>
+    <string name="a11y_desc">TikTok Manager posts your scheduled videos to your own TikTok account. At each planned time it reads TikTok\'s screens, types your caption and taps Post. It only watches TikTok and only acts during a scheduled post or a dry-run you start.</string>
+    <string name="channel_posting">Posting</string>
+    <string name="channel_summary">Daily summary</string>
+    <string name="channel_problems">Problems</string>
+</resources>
