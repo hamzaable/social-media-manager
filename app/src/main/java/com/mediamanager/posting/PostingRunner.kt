@@ -98,8 +98,6 @@ class PostingRunner(
         if (db.resultDao().resultsForVideo(videoId).any { it.accountId == accountId }) {
             return "${account.expectedHandle} already has a result for this video"
         }
-        val version = setup.installedVersion(account.platform)
-        if (!rules.isSupported(account.platform, version)) return "unsupported ${account.platform} version ${version ?: "(not installed)"}"
         setup.blockingProblems(settings).firstOrNull()?.let { return "not ready: $it" }
         if (!runLock.tryAcquire()) return "another post is running"
         try {
@@ -128,16 +126,6 @@ class PostingRunner(
         val platform = db.platformStateDao().get(account.platform)
         if (platform?.pausedUntil?.isAfter(now) == true) return null.also { skip("${account.platform} paused: ${platform.pauseReason}") }
 
-        val version = setup.installedVersion(account.platform)
-        if (!rules.isSupported(account.platform, version)) {
-            val reason = "unsupported ${account.platform} version ${version ?: "(not installed)"}"
-            skip(reason)
-            platform?.let {
-                db.platformStateDao().update(it.copy(pausedUntil = AlarmScheduler.nextOccurrence(settings.pauseEndsAtMinute, clock), pauseReason = reason))
-            }
-            notifier.problem("${account.platform} paused", reason)
-            return null
-        }
         setup.blockingProblems(settings).firstOrNull()?.let {
             skip("not ready: $it")
             notifier.problem("Post skipped", it)

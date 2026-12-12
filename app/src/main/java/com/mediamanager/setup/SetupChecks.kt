@@ -59,12 +59,13 @@ class SetupChecks(private val context: Context, private val rules: RulesReposito
             Check("notifications", "Notifications allowed", NotificationManagerCompat.from(context).areNotificationsEnabled(),
                 fix = appSettings, blocking = false),
             Check("lock", "Screen lock is Swipe or None (no PIN)", !km.isDeviceSecure, fix = Intent(Settings.ACTION_SECURITY_SETTINGS)),
-            Check("tiktok", "TikTok installed and supported", version != null && rules.isSupported(Platform.TIKTOK, version),
-                detail = when {
-                    version == null -> "TikTok is not installed"
-                    !rules.isSupported(Platform.TIKTOK, version) -> "TikTok $version is not in the screen rules (supported: ${rules.load(Platform.TIKTOK).supportedAppVersions.joinToString()})"
-                    else -> "TikTok $version"
-                }),
+            Check("tiktok", "TikTok installed", version != null,
+                detail = if (version == null) "TikTok is not installed" else "TikTok $version"),
+            Check("tiktok-version", "TikTok version tested with the screen rules", if (version == null) null else rules.isTested(Platform.TIKTOK, version),
+                detail = if (version == null || rules.isTested(Platform.TIKTOK, version)) ""
+                else "TikTok $version, rules tested on ${rules.load(Platform.TIKTOK).supportedAppVersions.joinToString()}. " +
+                    "Posting still runs; it stops safely on any screen the rules don't know.",
+                blocking = false),
             Check("language", "Tablet language unchanged", settings.setupLanguage == null || settings.setupLanguage == currentLanguage(),
                 detail = "Saved: ${settings.setupLanguage ?: "-"}, now: ${currentLanguage()}"),
             Check("autoupdate", "TikTok auto-update off (Play Store)", if (settings.confirmedAutoUpdateOff) true else null, blocking = false),

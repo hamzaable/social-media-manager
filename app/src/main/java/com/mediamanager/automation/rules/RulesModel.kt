@@ -8,7 +8,7 @@ data class RulesFile(
     val platform: String,
     val rulesVersion: Int,
     val packageNames: List<String>,
-    /** Exact versionName values these rules were tested on. */
+    /** versionName values these rules were tested on. Information only: other versions still post. */
     val supportedAppVersions: List<String>,
     val captionMaxLength: Int = 2200,
     /** Optional activity for the share intent; null lets Android pick TikTok's share activity. */

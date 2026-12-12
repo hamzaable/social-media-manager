@@ -22,7 +22,11 @@ class RulesRepository(private val context: Context) {
 
     fun parse(text: String): RulesFile = json.decodeFromString(RulesFile.serializer(), text)
 
-    fun isSupported(p: Platform, installedVersion: String?): Boolean =
+    /**
+     * Information only: posting never blocks on the app version. Screens are matched by what they show,
+     * and an unknown screen stops the run before the Post tap, so an app update can't post wrongly.
+     */
+    fun isTested(p: Platform, installedVersion: String?): Boolean =
         installedVersion != null && installedVersion in load(p).supportedAppVersions
 
     /** Validates and saves an imported rules file. Returns the validation result; saves only if it has no errors. */

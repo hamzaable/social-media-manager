@@ -251,7 +251,7 @@ When the alarm fires:
     *   **Stop switch or pause:** if the global stop switch is on, or the account or platform is paused, mark the slot `SKIPPED` and stop.
     *   **Tablet in use:** if the screen is already on, treat the tablet as in use. Wait and check again every `tabletInUseRecheckMinutes` (default 2), up to the tablet-in-use wait (Settings, default 10 minutes). After that, mark the slot `SKIPPED` with reason "tablet in use". (The accessibility service is limited to the platform apps, so it cannot see touches elsewhere. "Screen on" is the signal the app can actually read.)
     *   **Run lock:** take the run lock, which expires after `runLockMinutes` (default 10).
-    *   **App version:** read TikTok's installed version. If the screen rules don't list it, mark the slot `SKIPPED`, pause the platform for the rest of the day with reason "unsupported TikTok version x.y.z", and stop.
+    *   **App version:** read TikTok's installed version and store it on the attempt. A version the screen rules don't list is a Setup warning only, never a reason to skip: screen matching by content plus the unknown-screen stop already protect the post. (Changed 2026-12-12: the exact-version block skipped posts after every TikTok auto-update.)
 2.  **Pick the video:** the oldest queued video in the account's bucket with no result row for this account.
 3.  **Save the attempt** as `STARTED` before touching the screen.
 4.  **Wake the screen:**
@@ -321,7 +321,7 @@ Tapping Post is the point after which a video may be live even if the app sees a
     *   Not seen, for any reason (crash, timeout, unknown screen) → result `UNKNOWN`.
 *   If the app restarts and finds an attempt in `POST_TAPPED` with no result, it sets that attempt to `UNKNOWN`.
 *   `UNKNOWN` counts as failed when deciding where the file goes, and the video is never offered to that account again. That keeps duplicate posts at zero, at the cost of sometimes counting a live post as failed. The author sees `UNKNOWN` attempts in the summary and can check the profile by hand.
-*   A run that stops **before** the Post tap writes a `FAILED` result row, whatever the reason (captcha, logout, handle mismatch, PIN lock, unknown screen, caption mismatch). Rule decided by the author: every attempt that started and did not post is a failure, and the video goes to `failed/` once every linked account has a result. Slots skipped before a video is picked (stop switch, pause, tablet in use, unsupported version, missed alarm, empty bucket) touch no video.
+*   A run that stops **before** the Post tap writes a `FAILED` result row, whatever the reason (captcha, logout, handle mismatch, PIN lock, unknown screen, caption mismatch). Rule decided by the author: every attempt that started and did not post is a failure, and the video goes to `failed/` once every linked account has a result. Slots skipped before a video is picked (stop switch, pause, tablet in use, missed alarm, empty bucket) touch no video.
 *   Accepted cost: a TikTok update or a logout sends good videos to `failed/`, and the author moves them back by hand. Stops that pause the account (stop screen, unknown screen, stuck, handle mismatch) cost at most one video per account per day. A caption mismatch or wake failure does not pause the account, so it can cost one video per slot until fixed.
 
 ### Pausing and the end-of-day summary
@@ -333,7 +333,6 @@ Tapping Post is the point after which a video may be live even if the app sees a
     *   a handle mismatch.
 *   **Pausing the platform for the rest of the day:**
     *   `platformPauseAfterUnknowns` (default 2) `UNKNOWN` results in a row on that platform;
-    *   an unsupported app version.
 *   Pauses end at `pauseEndsAt` (default midnight) unless the author resumes earlier from the summary. "Rest of the day" in this document means until `pauseEndsAt`.
 *   At `summaryTime` (default 23:00), the app posts a notification. Its summary screen lists, per account: posted, failed with reason, unknown, missed, skipped, paused, and queued videos left (with a warning under `lowBucketWarnDays` days' worth, default 3).
 
@@ -801,7 +800,7 @@ If sharing to TikTok or typing the caption cannot be made to work, version 1 sto
 *   **Proposed changes:**
     *   **Loading:** reads `filesDir/rules/<platform>.json` if present, otherwise the asset copy.
     *   **Importing:** `import(uri)` validates, then saves to `filesDir/rules/`.
-    *   **`isSupported(platform, installedVersion)`:** checks the version against `supportedAppVersions`.
+    *   **`isTested(platform, installedVersion)`:** checks the version against `supportedAppVersions` (information only).
     *   **The validator rejects:**
         *   duplicate ids;
         *   more than one `commit` screen;
